@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Todo App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-stage" aria-hidden="true">
+    <div class="sticker sticker-1">🌟</div>
+    <div class="sticker sticker-2">🍉</div>
+    <div class="sticker sticker-3">🦄</div>
+    <div class="sticker sticker-4">🎈</div>
+    <div class="sticker sticker-5">🍦</div>
+    <div class="sticker sticker-6">🚀</div>
+    <div class="sticker sticker-7">🪐</div>
+    <div class="sticker sticker-8">🐙</div>
+    <div class="sticker sticker-9">🍭</div>
+    <div class="sticker sticker-10">🎉</div>
+  </div>
+
+  <button id="theme-toggle" type="button" class="theme-toggle">Dark mode</button>
+
+  <main class="app-shell">
+    <div class="app-header">
+      <h1>Todo App</h1>
+    </div>
+
+    <form id="todo-form" class="todo-form">
+      <input id="todo-input" type="text" placeholder="Add a new todo" autocomplete="off" />
+      <button type="submit">Add</button>
+    </form>
+
+    <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
