@@ -3,6 +3,33 @@ const input = document.getElementById('todo-input');
 const list = document.getElementById('todo-list');
 const themeToggle = document.getElementById('theme-toggle');
 
+const THEME_KEY = 'theme-preference';
+
+// Initialize theme on page load
+function initTheme() {
+  let savedTheme = localStorage.getItem(THEME_KEY);
+
+  // If no saved preference, check system preference
+  if (!savedTheme) {
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    savedTheme = prefersDark ? 'dark' : 'light';
+  }
+
+  // Apply the theme
+  applyTheme(savedTheme);
+}
+
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  if (isDark) {
+    document.documentElement.classList.add('dark-mode');
+  } else {
+    document.documentElement.classList.remove('dark-mode');
+  }
+  themeToggle.textContent = isDark ? 'Light mode' : 'Dark mode';
+  localStorage.setItem(THEME_KEY, theme);
+}
+
 function createTodoItem(text) {
   const li = document.createElement('li');
   li.className = 'todo-item';
@@ -43,5 +70,8 @@ form.addEventListener('submit', (event) => {
 
 themeToggle.addEventListener('click', () => {
   const isDark = document.documentElement.classList.toggle('dark-mode');
-  themeToggle.textContent = isDark ? 'Light mode' : 'Dark mode';
+  applyTheme(isDark ? 'dark' : 'light');
 });
+
+// Initialize theme when page loads
+initTheme();
